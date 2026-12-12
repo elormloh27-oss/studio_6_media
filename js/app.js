@@ -156,7 +156,7 @@ document.getElementById("contactForm")?.addEventListener("submit", e => {
 /* ---------- Subpage grids (artists.html / videos.html) ---------- */
 const artistsGrid = document.getElementById("artistsGrid");
 if (artistsGrid) artistsGrid.innerHTML = ARTISTS.map(([name, img], i) =>
-  `<div class="artist-card reveal" style="--d:${(i % 6) * 60}ms"><span class="thumb"><img loading="lazy" src="${portraitSrc(img)}" alt="${name}"></span></div>`
+  `<div class="artist-card reveal" style="--d:${(i % 6) * 60}ms"><span class="thumb"><img loading="lazy" src="${portraitSrc(img)}" alt="${name}"></span><span class="tname">${name}</span></div>`
 ).join("");
 
 const videosGrid = document.getElementById("videosGrid");
