@@ -148,9 +148,36 @@ if (feedRowEl) feedRowEl.innerHTML = ARTISTS.filter((_, i) => i % 2 === 1).map((
   `<a class="feed-card reveal" style="--d:${(i % 6) * 70}ms" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" aria-label="Watch ${name} at Studio 6"><img loading="lazy" src="${portraitSrc(img)}" alt="${name}"></a>`
 ).join("");
 
-document.getElementById("contactForm")?.addEventListener("submit", e => {
+document.getElementById("contactForm")?.addEventListener("submit", async e => {
   e.preventDefault();
-  e.target.reset();
+  const form = e.target;
+  const btn = form.querySelector("button[type=submit]");
+  const data = {
+    name: document.getElementById("cfName").value.trim(),
+    email: document.getElementById("cfEmail").value.trim(),
+    message: document.getElementById("cfMsg").value.trim(),
+    _subject: "New message from the Studio 6 Media website"
+  };
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = "Sending...";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/studio6medialtd@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error("send failed");
+    form.reset();
+  } catch {
+    /* Relay not activated yet or offline: hand off to the visitor's mail app. */
+    const subject = encodeURIComponent(data._subject);
+    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`);
+    window.location.href = `mailto:studio6medialtd@gmail.com?subject=${subject}&body=${body}`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
 });
 
 /* ---------- Subpage grids (artists.html / videos.html) ---------- */
