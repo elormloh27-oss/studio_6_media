@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8a00"/>
+      <stop offset=".55" stop-color="#ff2e7e"/>
+      <stop offset="1" stop-color="#8e2de2"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 48 C20 28 28 60 38 38 C44 25 52 32 58 41" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+  <text x="76" y="52" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="2" fill="#fff">STUDIO 6 MEDIA</text>
+</svg>

@@ -155,13 +155,13 @@ document.getElementById("contactForm")?.addEventListener("submit", e => {
 
 /* ---------- Subpage grids (artists.html / videos.html) ---------- */
 const artistsGrid = document.getElementById("artistsGrid");
-if (artistsGrid) artistsGrid.innerHTML = ARTISTS.map(([name, img, vid], i) =>
-  `<a class="artist-card reveal" style="--d:${(i % 6) * 60}ms" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" aria-label="Watch ${name} at Studio 6"><span class="thumb"><img loading="lazy" src="${portraitSrc(img)}" alt="${name}"></span><span class="tname">${name}</span></a>`
+if (artistsGrid) artistsGrid.innerHTML = ARTISTS.map(([name, img], i) =>
+  `<div class="artist-card reveal" style="--d:${(i % 6) * 60}ms"><span class="thumb"><img loading="lazy" src="${portraitSrc(img)}" alt="${name}"></span></div>`
 ).join("");
 
 const videosGrid = document.getElementById("videosGrid");
 if (videosGrid) videosGrid.innerHTML = ARTISTS.map(([name, img, vid], i) =>
-  `<a class="video-card reveal" style="--d:${(i % 4) * 70}ms" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" aria-label="Watch ${name} at Studio 6 on YouTube"><span class="thumb"><img loading="lazy" src="${img}" alt="${name} at Studio 6"><span class="play-btn" aria-hidden="true"></span></span><span class="tname">${name}</span></a>`
+  `<a class="video-card reveal" style="--d:${(i % 4) * 70}ms" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" aria-label="Watch ${name} at Studio 6 on YouTube"><span class="thumb"><img loading="lazy" src="${img}" alt="${name} at Studio 6"><span class="play-btn" aria-hidden="true"><img src="assets/icons/play.svg" alt=""></span></span><span class="tname">${name}</span></a>`
 ).join("");
 
 /* ---------- Scroll fade-in ---------- */

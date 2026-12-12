@@ -232,16 +232,14 @@ img{display:block}
 .artist-card{display:block;text-decoration:none;color:#111}
 .artist-card .thumb,.video-card .thumb{display:block;overflow:hidden;background:#ddd;position:relative}
 .play-btn{
-  position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
-  background:linear-gradient(135deg,#ff8a00 0%,#ff2e7e 55%,#8e2de2 100%);
-  box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.55);
+  position:absolute;inset:0;margin:auto;width:64px;height:64px;
   display:flex;align-items:center;justify-content:center;
   transition:transform .15s ease-out;
 }
-.play-btn::after{
-  content:"";width:0;height:0;margin-left:5px;
-  border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:17px solid #fff;
-}
+.play-btn img{width:100%;height:100%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.42))}
+.ctrl-ico{width:20px;height:20px}
+.soc-ico{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.visit-ico{width:17px;height:17px;vertical-align:-3px;margin-right:7px}
 .video-card:hover .play-btn{transform:scale(1.14)}
 .artist-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 25%;transition:transform .3s ease}
 .video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;transition:transform .3s ease}
